@@ -1,0 +1,22 @@
+﻿<Window x:Class="CrmMasaustuUygulamasi.Views.ContactListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Görüşme Notları" Height="450" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Yeni Görüşme Notu" Click="btnNew_Click" Width="140" Margin="0,0,10,0" Style="{StaticResource AnaButon}"/>
+            <Button x:Name="btnDeactivate" Content="Pasif Yap" Click="btnDeactivate_Click" Width="90"/>
+        </StackPanel>
+        <DataGrid x:Name="dgContacts" AutoGenerateColumns="False" IsReadOnly="True"
+                  MouseDoubleClick="dgContacts_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                <DataGridTextColumn Header="Müşteri ID" Binding="{Binding CustomerId}" Width="80"/>
+                <DataGridTextColumn Header="Görüşülen Kişi" Binding="{Binding ContactName}" Width="180"/>
+                <DataGridTextColumn Header="Not" Binding="{Binding Note}" Width="250"/>
+                <DataGridTextColumn Header="Tarih" Binding="{Binding ContactDate}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

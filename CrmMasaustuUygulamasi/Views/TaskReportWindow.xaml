@@ -1,0 +1,19 @@
+﻿<Window x:Class="CrmMasaustuUygulamasi.Views.TaskReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Görev Raporu" Height="450" Width="650"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="CSV'ye Aktar" Click="btnExportCsv_Click" Width="120"/>
+        </StackPanel>
+        <DataGrid x:Name="dgReport" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                <DataGridTextColumn Header="Başlık" Binding="{Binding Title}" Width="220"/>
+                <DataGridTextColumn Header="Son Tarih" Binding="{Binding DueDate}" Width="140"/>
+                <DataGridCheckBoxColumn Header="Tamamlandı" Binding="{Binding IsDone}" Width="90"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
